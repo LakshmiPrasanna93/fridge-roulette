@@ -1,10 +1,10 @@
 # Fridge Roulette
 
-Tick what's in your kitchen, press Spin, and cook what it lands on. Every dish is vegetarian, and it only offers what you can make.
+Tick what's in your kitchen once. Then spin for one dish tonight, or plan the whole week with a shopping list that leaves off what you already have. Every dish is vegetarian.
 
-[Try it](https://lakshmiprasanna93.github.io/fridge-roulette/)
+[Try it](https://lakshmiprasanna93.github.io/fridge-roulette/) · [Plan a week](https://lakshmiprasanna93.github.io/fridge-roulette/week.html)
 
-## How it works
+## Tonight
 
 There are 32 dishes, mostly Indian, each with the things it needs and the things that are nice to have. Yours are matched against them, then filtered by the time you've got.
 
@@ -12,27 +12,44 @@ There are 32 dishes, mostly Indian, each with the things it needs and the things
 - **One smart purchase.** It finds the single ingredient that would open up the most new dishes.
 - **Each dish has one line of advice**, on the step that usually goes wrong.
 
+## This week
+
+Choose how many people, which meals, and how long you'll cook on a weekday. You get seven days of meals and one shopping list with amounts, sorted by where things are in a shop. Keep the meals you like and plan again to change the rest.
+
+- **Your kitchen counts.** Meals that use what you ticked are preferred, and those things are left off the list. You can switch this off.
+- **Cook the spinach first.** You shop once, on Sunday. Spinach, okra and mushrooms keep for three days, so they only appear early in the week.
+- **No long recipes on weekdays.** Rajma waits for the weekend.
+- **Don't repeat.** Repeated meals are avoided first, then the same kind of food two days running.
+- **Round up to what shops sell.** Nobody can buy 137 g of peas.
+
 ## Choices I made
 
+- **One project, not two.** I first built the week plan as a separate tool. Both ask the same question, "what's for dinner?", and need to know what's in your kitchen, so they now share it.
 - **It decides for you.** A list of 12 options is the same problem you walked in with. The full list is there, but folded away.
-- **Basics are assumed.** Oil, salt, garlic, ginger and common spices aren't on the shelves, because ticking them every time is a chore.
+- **A gap is better than a bad answer.** If nothing fits your limits for the week, the slot says so instead of breaking your rules.
 - **It remembers your kitchen** in your browser, and nowhere else.
 
 ## What it can't do
 
-It doesn't know amounts, so "rice" means enough rice. The one-line tips assume you roughly know the dish. Don't rely on it for allergies.
+It doesn't know how much you have, so "rice" means enough rice, both tonight and for the week. Amounts and keeping times are estimates. Don't rely on it for allergies.
+
+Tonight and This week keep separate dish lists, because the week needs amounts for each person. 27 of the 32 dishes in Tonight are also in the week's list.
 
 ## Run it
 
-Open `index.html`. For the 10 tests, with Node 18 or later:
+Open `index.html`. For the 24 tests, with Node 18 or later:
 
 ```bash
 node --test
 ```
 
-To add a dish, add one line to `DISHES` in `engine.js`. A test checks that every ingredient exists on a shelf.
+| File | What it holds |
+|---|---|
+| `engine.js` | Tonight: the kitchen shelves, the dishes and the spin. To add a dish, add one line to `DISHES` |
+| `week.js` | This week: meals with amounts for one person, the plan and the shopping list. To add a meal, add one entry to `MEALS` |
+| `index.html`, `week.html` | The two pages |
 
 ## What I'd add next
 
 - "Use this first", for the spinach that won't last until tomorrow
-- A spin for two people with different kitchens
+- Using up leftovers the next day
