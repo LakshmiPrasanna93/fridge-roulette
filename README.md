@@ -29,6 +29,15 @@ Choose how many people, which meals, and how long you'll cook on a weekday. You 
 - **A gap is better than a bad answer.** If nothing fits your limits for the week, the slot says so instead of breaking your rules.
 - **It remembers your kitchen** in your browser, and nowhere else.
 
+## How it was made
+
+| | |
+|---|---|
+| **My contribution** | I chose the problem, decided to merge tonight's dinner and the week plan into one product, and decided what shipped. |
+| **Development** | AI-assisted, under my direction. |
+| **AI in the product** | **None.** Dishes are matched and planned with rules. |
+| **Evidence and docs** | 24 tests. No PRD, and no user testing yet. |
+
 ## What it can't do
 
 It doesn't know how much you have, so "rice" means enough rice, both tonight and for the week. Amounts and keeping times are estimates. Don't rely on it for allergies.
